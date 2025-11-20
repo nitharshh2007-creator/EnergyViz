@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EnergyViz — Energy Consumption Visualizer</title>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-dark">
+
+ 
+  <header class="topbar">
+    <div class="left">
+      <div class="logo" id="logo">⚡ <span>EnergyViz</span></div>
+    </div>
+
+    <nav class="nav">
+      <button class="navlink active" data-page="dashboard">Dashboard</button>
+      <a class="navlink" href="analytics.html">Analytics</a>
+      <a class="navlink" href="settings.html">Settings</a>
+    </nav>
+
+    <div class="right-controls">
+      <div class="range">
+        <button class="range-btn" data-range="1D">1D</button>
+        <button class="range-btn active" data-range="7D">7D</button>
+        <button class="range-btn" data-range="30D">30D</button>
+        <button class="range-btn" data-range="1Y">1Y</button>
+      </div>
+      <button id="themeToggle" class="icon-btn" title="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+
+  <main class="container">
+
+    <section id="dashboard" class="page active">
+
+      <div class="page-header">
+        <h1>Energy Dashboard</h1>
+        <p class="muted">Last updated: <span id="lastUpdated">--:--</span></p>
+      </div>
+
+      
+      <div class="grid grid-2">
+        <div class="card chart-card">
+          <div class="card-head"><h3>Live Consumption <span class="status">Live</span></h3></div>
+          <div class="chart-equal">
+            <canvas id="liveChart"></canvas>
+          </div>
+          <div class="card-foot">
+            <div>Peak <strong id="peakVal">-- kW</strong></div>
+            <div>Avg <strong id="avgVal">-- kW</strong></div>
+            <div>Today <strong id="todayVal">-- kWh</strong></div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head"><h3>Environmental Impact</h3></div>
+          <div class="chart-equal donut-wrap">
+            <canvas id="donutChart"></canvas>
+          </div>
+          <div class="env-metrics">
+            <div>CO₂ Today <strong id="co2">-- kg</strong></div>
+            <div>CO₃ Monthly <strong id="co3">-- kg</strong></div>
+            <div>CO₅ Forecast <strong id="co5">-- t</strong></div>
+          </div>
+        </div>
+      </div>
+
+     
+      <div class="grid grid-2">
+        <div class="card cost-card">
+          <h3>Cost Estimate</h3>
+          <div class="cost-today"><span class="rupee">₹</span><span id="costToday">4.89</span></div>
+          <div class="cost-lines">
+            <div>This Month <strong id="costMonth">₹146.75</strong></div>
+            <div>Projected <strong id="costProj">₹1.8k</strong></div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <h3>Trend Analysis</h3>
+          <div class="chart-equal">
+            <canvas id="trendChart"></canvas>
+          </div>
+          <div class="legend-row"><span class="legend current"></span>Current Month <span class="legend prev"></span>Previous Month</div>
+        </div>
+      </div>
+
+      
+      <div class="grid grid-4 appliances">
+        <div class="card appliance">
+          <div class="icon">🧊</div>
+          <div class="title">Refrigerator</div>
+          <div class="sub">0.6 kW</div>
+          <label class="switch"><input type="checkbox" data-appliance="fridge" checked><span class="slider"></span></label>
+        </div>
+        <div class="card appliance">
+          <div class="icon">❄️</div>
+          <div class="title">AC Unit</div>
+          <div class="sub">2.5 kW</div>
+          <label class="switch"><input type="checkbox" data-appliance="ac" checked><span class="slider"></span></label>
+        </div>
+        <div class="card appliance">
+          <div class="icon">🧺</div>
+          <div class="title">Washing Machine</div>
+          <div class="sub">1.8 kW</div>
+          <label class="switch"><input type="checkbox" data-appliance="wash"><span class="slider"></span></label>
+        </div>
+        <div class="card appliance">
+          <div class="icon">🔥</div>
+          <div class="title">Water Heater</div>
+          <div class="sub">3.2 kW</div>
+          <label class="switch"><input type="checkbox" data-appliance="heater"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      
+    </section>
+
+    
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
